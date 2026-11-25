@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-Arnaque</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>🛡️ Anti-Arnaque</h1>
+  <p>Colle un SMS, un mail ou un lien reçu. On te dit s'il est suspect.</p>
+
+  <form method="post">
+    <textarea name="message" rows="8" placeholder="Ex : Votre colis est en attente, réglez 1,99€ de frais ici : ...">{{ message }}</textarea>
+    <button type="submit">Analyser</button>
+  </form>
+
+  {% if resultat %}
+  <section class="resultat {{ resultat.classe }}">
+    <h2>{{ resultat.niveau }}</h2>
+    <p class="score">Score de risque : {{ resultat.score }} / 100</p>
+    {% if resultat.raisons %}
+    <ul>
+      {% for r in resultat.raisons %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section class="conseils">
+    <h3>Les bons réflexes</h3>
+    <ul>
+      <li>Ne clique pas sur le lien : va toi-même sur le site officiel ou l'appli.</li>
+      <li>Aucun organisme ne demande ta carte bancaire ou tes codes par SMS.</li>
+      <li>Signale le SMS en le transférant gratuitement au 33700.</li>
+    </ul>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>
