@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 MOTS_URGENCE = ["urgent", "immédiatement", "dernier rappel", "dernier avis", "sous 24h",
                 "sous 48h", "suspendu", "bloqué", "expire", "action requise","rapidement", "maintenant", "dernière chance", "impayée", "sous peine", "dangereux"]
 MOTS_ARGENT = ["frais", "payer", "paiement", "carte bancaire", "remboursement",
-               "amende", "cpf", "virement", "coordonnées bancaires", "cadeaux", "gain", "prix"]
+               "amende", "cpf", "virement", "coordonnées bancaires", "cadeaux","gain exceptionnel", "vous avez gagné"]
 
 # Organismes souvent usurpés et leurs vrais domaines
 ORGANISMES = {
