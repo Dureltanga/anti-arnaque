@@ -3,9 +3,9 @@ from urllib.parse import urlparse
 
 # Mots typiques des arnaques
 MOTS_URGENCE = ["urgent", "immédiatement", "dernier rappel", "dernier avis", "sous 24h",
-                "sous 48h", "suspendu", "bloqué", "expire", "action requise"]
+                "sous 48h", "suspendu", "bloqué", "expire", "action requise","rapidement", "maintenant", "dernière chance", "impayée", "sous peine", "dangereux"]
 MOTS_ARGENT = ["frais", "payer", "paiement", "carte bancaire", "remboursement",
-               "amende", "cpf", "virement", "coordonnées bancaires"]
+               "amende", "cpf", "virement", "coordonnées bancaires", "cadeaux", "gain", "prix"]
 
 # Organismes souvent usurpés et leurs vrais domaines
 ORGANISMES = {
