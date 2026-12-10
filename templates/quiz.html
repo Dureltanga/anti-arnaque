@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block titre %}Quiz : arnaque ou pas ?{% endblock %}
+
+{% block contenu %}
+<section class="hero hero-compact">
+  <p class="badge">🎯 Entraînement</p>
+  <h1>Arnaque <span class="degrade">ou pas</span> ?</h1>
+  <p class="hero-texte">Le meilleur antivirus, c'est l'œil entraîné. Idéal pour tester ses parents !</p>
+</section>
+
+{% if fini %}
+<section class="carte quiz-fin apparition">
+  <p class="quiz-trophee">{{ "🏆" if points >= total * 0.8 else "👍" if points >= total * 0.5 else "📚" }}</p>
+  <h2>{{ points }} / {{ total }}</h2>
+  <p>
+    {% if points == total %}Parfait ! Aucun escroc ne te piégera.
+    {% elif points >= total * 0.8 %}Très bien ! Tu as l'œil.
+    {% elif points >= total * 0.5 %}Pas mal, mais certains pièges t'ont eu. Refais-le pour t'entraîner.
+    {% else %}Les escrocs sont malins. Relis les explications et réessaie !{% endif %}
+  </p>
+  <a href="{{ url_for('quiz', nouveau=1) }}" class="bouton-principal">Rejouer</a>
+</section>
+{% else %}
+<section class="quiz">
+  <div class="quiz-progression">
+    <span>Question {{ position }} / {{ total }}</span>
+    <progress value="{{ position }}" max="{{ total }}"></progress>
+    <span>Score : {{ points }}</span>
+  </div>
+
+  <div class="quiz-grille">
+    <div class="telephone" aria-label="Message reçu">
+      <div class="telephone-encoche"></div>
+      <div class="telephone-entete">
+        <span class="telephone-avatar">{{ question.expediteur[0] }}</span>
+        <span>{{ question.expediteur }}</span>
+      </div>
+      <div class="telephone-ecran">
+        <p class="bulle">{{ question.message }}</p>
+      </div>
+    </div>
+
+    <div class="carte quiz-panneau">
+      {% if reponse is none %}
+      <h2>Tu reçois ce message. C'est…</h2>
+      <form method="post" action="{{ url_for('quiz_repondre') }}" class="quiz-choix">
+        <button name="choix" value="arnaque" class="choix choix-arnaque">🚨 Une arnaque</button>
+        <button name="choix" value="normal" class="choix choix-normal">✅ Un vrai message</button>
+      </form>
+      {% else %}
+      <div class="quiz-reponse apparition {{ 'juste' if reponse.juste else 'faux' }}">
+        <p class="quiz-verdict">{{ "🎉 Bonne réponse !" if reponse.juste else "❌ Raté !" }}</p>
+        <p>C'était <strong>{{ "une arnaque" if question.arnaque else "un vrai message" }}</strong>.</p>
+        <p>{{ question.explication }}</p>
+      </div>
+      <form method="post" action="{{ url_for('quiz_suivant') }}">
+        <button class="bouton-principal">{{ "Question suivante →" if position < total else "Voir mon score 🏁" }}</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

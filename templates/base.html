@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anti-Arnaque : vérifie en un clic si un SMS, un mail, un lien ou un numéro est une arnaque.">
+  <title>{% block titre %}Anti-Arnaque{% endblock %} · Anti-Arnaque</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="fond" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="{{ url_for('accueil') }}" class="logo">
+        <svg viewBox="0 0 24 24" class="logo-icone" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/>
+          <path d="m8.5 12 2.5 2.5 4.5-5" class="logo-coche"/>
+        </svg>
+        <span>Anti<strong>Arnaque</strong></span>
+      </a>
+
+      <button class="menu-bouton" id="menu-bouton" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="{{ url_for('accueil') }}" class="{{ 'actif' if page == 'accueil' }}">💬 Message</a>
+        <a href="{{ url_for('lien') }}" class="{{ 'actif' if page == 'lien' }}">🔗 Lien</a>
+        <a href="{{ url_for('numero') }}" class="{{ 'actif' if page == 'numero' }}">📞 Numéro</a>
+        <a href="{{ url_for('quiz') }}" class="{{ 'actif' if page == 'quiz' }}">🎯 Quiz</a>
+        <a href="{{ url_for('urgence') }}" class="nav-urgence {{ 'actif' if page == 'urgence' }}">🆘 Je me suis fait avoir</a>
+        <button class="theme-bouton" id="theme-bouton" aria-label="Changer de thème" title="Mode clair / sombre">
+          <span class="soleil">☀️</span><span class="lune">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur principal">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-contenu">
+      <p>🔒 Rien n'est enregistré : tes messages sont analysés puis oubliés.</p>
+      <p>
+        <a href="{{ url_for('a_propos') }}">Comment ça marche ?</a> ·
+        <a href="https://github.com/Dureltanga/anti-arnaque" rel="noopener">Code source</a> ·
+        Projet de Durel Tanga
+      </p>
+      <p class="pied-note">Outil d'aide à la décision : il ne remplace pas ta vigilance.</p>
+    </div>
+  </footer>
+</body>
+</html>

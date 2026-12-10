@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict, carte_numero %}
+{% block titre %}Vérifier un numéro{% endblock %}
+
+{% block contenu %}
+<section class="hero">
+  <p class="badge">📞 Analyse de numéro</p>
+  <h1>Qui se cache derrière <span class="degrade">ce numéro</span> ?</h1>
+  <p class="hero-texte">Surtaxé, démarchage, étranger, numéro vert : découvre ce que dit le numéro avant de rappeler.</p>
+</section>
+
+<section class="carte formulaire">
+  <form method="post">
+    <div class="ligne-formulaire">
+      <label for="numero" class="sr-only">Numéro à vérifier</label>
+      <input type="tel" id="numero" name="numero" value="{{ saisie }}" required autocomplete="off"
+             placeholder="08 99 12 34 56 ou +33 6 12 34 56 78">
+      <button type="submit" class="bouton-principal"><span class="bouton-texte">Vérifier</span><span class="chargement" aria-hidden="true"></span></button>
+    </div>
+    <label class="case">
+      <input type="checkbox" name="rappel" value="oui" {{ "checked" if rappel }}>
+      <span>C'était un appel manqué, ou on me demande de rappeler</span>
+    </label>
+  </form>
+</section>
+
+{% if resultat %}
+<section class="resultat apparition">
+  {% if resultat.valide %}
+    {{ verdict(resultat.score, resultat.niveau, resultat.type) }}
+    <div class="carte">
+      <h3>🔎 Détail</h3>
+      {{ carte_numero(resultat) }}
+    </div>
+  {% else %}
+    <div class="carte"><p>{{ resultat.infos[0] }}</p></div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="carte astuces">
+  <h3>📚 Les numéros à connaître en France</h3>
+  <div class="tableau-conteneur">
+    <table class="tableau">
+      <thead><tr><th>Commence par</th><th>C'est quoi</th><th>Risque</th></tr></thead>
+      <tbody>
+        <tr><td>0162, 0163, 0270, 0271, 0377, 0378, 0424, 0425, 0568, 0569, 0948, 0949</td><td>Démarchage commercial (imposé par l'ARCEP depuis 2023)</td><td><span class="pastille pastille-attention">Bloquable</span></td></tr>
+        <tr><td>089</td><td>Surtaxé, tarif élevé</td><td><span class="pastille pastille-danger">Élevé</span></td></tr>
+        <tr><td>081, 082</td><td>Surtaxé, tarif modéré</td><td><span class="pastille pastille-attention">Moyen</span></td></tr>
+        <tr><td>0800 à 0805</td><td>Numéro vert, gratuit</td><td><span class="pastille pastille-ok">Faible</span></td></tr>
+        <tr><td>06, 07</td><td>Mobile (ne prouve rien sur l'identité)</td><td><span class="pastille pastille-ok">Selon contexte</span></td></tr>
+        <tr><td>+ indicatif étranger</td><td>Appel de l'étranger : ne rappelle pas un appel manqué inconnu</td><td><span class="pastille pastille-attention">Selon contexte</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="aide">⚠️ Un numéro affiché peut être falsifié. Le seul réflexe fiable : raccrocher et rappeler toi-même le numéro officiel.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Comment ça marche ?{% endblock %}
+
+{% block contenu %}
+<section class="hero hero-compact">
+  <p class="badge">⚙️ Sous le capot</p>
+  <h1>Comment fonctionne <span class="degrade">l'analyse</span> ?</h1>
+  <p class="hero-texte">Pas de magie, pas d'IA cachée : des règles claires, inspirées des arnaques réellement signalées en France.</p>
+</section>
+
+<section class="etapes">
+  <div class="etape"><span class="etape-num">1</span><h3>Le texte est nettoyé</h3><p>Minuscules, accents retirés : « IMPÔTS » et « impots » deviennent identiques.</p></div>
+  <div class="etape"><span class="etape-num">2</span><h3>On cherche les signaux</h3><p>Urgence, argent, codes, moyens de paiement intraçables, formules impersonnelles. Chaque signal ajoute des points.</p></div>
+  <div class="etape"><span class="etape-num">3</span><h3>On décortique les liens</h3><p>Vrai domaine, faux organisme, fautes volontaires (paypa1), liens raccourcis, adresses IP, extensions douteuses.</p></div>
+  <div class="etape"><span class="etape-num">4</span><h3>On classe les numéros</h3><p>Surtaxés, démarchage (préfixes ARCEP), étrangers, numéros officiels connus.</p></div>
+  <div class="etape"><span class="etape-num">5</span><h3>On calcule le score</h3><p>De 0 à 100. Au-dessus de 30 : suspect. Au-dessus de 60 : très probablement une arnaque.</p></div>
+</section>
+
+<section class="carte">
+  <h3>🔒 Vie privée</h3>
+  <p>Aucun message n'est enregistré, ni envoyé à un service extérieur. Le site ne charge aucune police, aucun script ni aucun traceur venant d'ailleurs.</p>
+  <h3>⚠️ Limites</h3>
+  <p>Un score bas ne garantit pas qu'un message est sûr : les escrocs inventent sans cesse de nouvelles formules. L'outil t'aide à réfléchir, il ne décide pas à ta place.</p>
+  <h3>🧑‍💻 Pour les développeurs</h3>
+  <p>Une API JSON est disponible : <code>POST /api/analyser</code> avec <code>{"message": "..."}</code>.</p>
+</section>
+{% endblock %}

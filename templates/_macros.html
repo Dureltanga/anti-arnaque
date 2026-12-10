@@ -1,0 +1,87 @@
+{# Morceaux d'interface réutilisés sur plusieurs pages #}
+
+{# Jauge circulaire : la longueur du trait dépend du score (périmètre du cercle = 283) #}
+{% macro jauge(score, classe) %}
+<div class="jauge jauge-{{ classe }}" data-score="{{ score }}">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="jauge-fond" cx="50" cy="50" r="45"/>
+    <circle class="jauge-trait" cx="50" cy="50" r="45"
+            stroke-dasharray="{{ (score * 2.83)|round(1) }} 283"/>
+  </svg>
+  <div class="jauge-texte">
+    <span class="jauge-valeur">{{ score }}</span>
+    <span class="jauge-max">/ 100</span>
+  </div>
+</div>
+{% endmacro %}
+
+{# En-tête de résultat : jauge + verdict #}
+{% macro verdict(score, niveau, sous_titre="") %}
+<div class="verdict verdict-{{ niveau.classe }}">
+  {{ jauge(score, niveau.classe) }}
+  <div class="verdict-texte">
+    <p class="etiquette">Niveau de risque</p>
+    <h2>{{ niveau.titre }}</h2>
+    <p>{{ niveau.resume }}</p>
+    {% if sous_titre %}<p class="verdict-sous-titre">{{ sous_titre }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{# Carte détaillée d'un lien #}
+{% macro carte_lien(l) %}
+<article class="carte-detail">
+  <header class="carte-detail-entete">
+    <code class="lien-brut">{{ l.lien }}</code>
+    <span class="pastille pastille-{{ 'danger' if l.score >= 60 else 'attention' if l.score >= 30 else 'ok' }}">{{ l.score }}/100</span>
+  </header>
+  <dl class="decoupe">
+    <div><dt>Vrai domaine</dt><dd><strong>{{ l.domaine_principal }}</strong></dd></div>
+    {% if l.sous_domaines %}<div><dt>Avant le domaine</dt><dd>{{ l.sous_domaines }}</dd></div>{% endif %}
+    <div><dt>Chiffré (https)</dt><dd>{{ "Oui" if l.https else "Non" }}</dd></div>
+    <div><dt>Site officiel</dt><dd>{{ "Oui ✅" if l.officiel else "Non reconnu" }}</dd></div>
+  </dl>
+  {% if l.alertes %}
+  <ul class="liste-alertes">
+    {% for a in l.alertes %}<li><span class="points">+{{ a.points }}</span>{{ a.texte }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if l.bons_points %}
+  <ul class="liste-bons">
+    {% for b in l.bons_points %}<li>{{ b }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{# Carte détaillée d'un numéro #}
+{% macro carte_numero(n) %}
+<article class="carte-detail">
+  <header class="carte-detail-entete">
+    <code class="lien-brut">{{ n.numero }}</code>
+    <span class="pastille pastille-{{ 'danger' if n.score >= 60 else 'attention' if n.score >= 30 else 'ok' }}">{{ n.score }}/100</span>
+  </header>
+  <p class="type-numero">{{ n.type }}</p>
+  {% if n.alertes %}
+  <ul class="liste-alertes">
+    {% for a in n.alertes %}<li><span class="points">+{{ a.points }}</span>{{ a.texte }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <ul class="liste-infos">
+    {% for i in n.infos %}<li>{{ i }}</li>{% endfor %}
+  </ul>
+</article>
+{% endmacro %}
+
+{# Les bons réflexes, affichés après chaque analyse #}
+{% macro reflexes() %}
+<section class="carte reflexes">
+  <h3>🧠 Les bons réflexes</h3>
+  <div class="grille-reflexes">
+    <div><span>🚫</span><p><strong>Ne clique pas</strong> sur le lien. Va toi-même sur le site ou l'appli officielle.</p></div>
+    <div><span>🔐</span><p><strong>Ne donne jamais</strong> un code reçu par SMS, ton mot de passe ou ta carte.</p></div>
+    <div><span>📞</span><p><strong>Rappelle toi-même</strong> l'organisme avec le numéro officiel, jamais celui du message.</p></div>
+    <div><span>📲</span><p><strong>Signale</strong> le SMS en le transférant gratuitement au <strong>33700</strong>.</p></div>
+  </div>
+</section>
+{% endmacro %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block titre %}Je me suis fait avoir{% endblock %}
+
+{% block contenu %}
+<section class="hero hero-compact">
+  <p class="badge badge-urgence">🆘 Mode urgence</p>
+  <h1>Tu t'es fait avoir ? <span class="degrade">Pas de panique.</span></h1>
+  <p class="hero-texte">Ça arrive à tout le monde, même aux plus prudents. Ce qui compte, c'est d'agir vite. Choisis ta situation.</p>
+</section>
+
+<section class="situations">
+  <details class="situation" open>
+    <summary><span>💳</span> J'ai donné mes coordonnées bancaires ou un code reçu par SMS</summary>
+    <ol>
+      <li><strong>Fais opposition sur ta carte immédiatement</strong> via l'appli de ta banque ou le numéro au dos de ta carte. À défaut : serveur interbancaire <strong>0 892 705 705</strong> (24h/24, surtaxé).</li>
+      <li>Appelle ta banque (le numéro officiel, pas celui de l'escroc) pour signaler la fraude et bloquer les virements.</li>
+      <li>Note le <strong>numéro d'enregistrement</strong> de l'opposition, il te servira de preuve.</li>
+      <li>Si des paiements frauduleux apparaissent, signale-les sur <strong>Perceval</strong> (service-public.fr), la plateforme officielle de la fraude à la carte bancaire.</li>
+      <li>Demande le remboursement à ta banque et porte plainte.</li>
+    </ol>
+  </details>
+
+  <details class="situation">
+    <summary><span>🔑</span> J'ai donné un mot de passe ou je me suis connecté via le lien</summary>
+    <ol>
+      <li><strong>Change le mot de passe</strong> du compte concerné tout de suite, depuis l'appli ou le site officiel.</li>
+      <li>Si tu utilises ce même mot de passe ailleurs, change-le partout.</li>
+      <li>Active la <strong>double authentification</strong> (code par appli ou SMS en plus du mot de passe).</li>
+      <li>Déconnecte toutes les sessions ouvertes (option souvent dans « Sécurité » du compte).</li>
+      <li>Si c'est ta boîte mail : vérifie qu'aucune règle de transfert n'a été ajoutée.</li>
+    </ol>
+  </details>
+
+  <details class="situation">
+    <summary><span>🖥️</span> J'ai installé un logiciel à la demande de quelqu'un (AnyDesk, TeamViewer…)</summary>
+    <ol>
+      <li><strong>Coupe Internet</strong> (Wi-Fi et câble) pour couper l'accès de l'escroc.</li>
+      <li>Désinstalle le logiciel de prise en main à distance.</li>
+      <li>Depuis un AUTRE appareil, change tes mots de passe importants (banque, mail).</li>
+      <li>Préviens ta banque si tu t'es connecté à ton compte pendant la session.</li>
+      <li>Fais vérifier l'ordinateur ; trouve de l'aide sur <strong>cybermalveillance.gouv.fr</strong>.</li>
+    </ol>
+  </details>
+
+  <details class="situation">
+    <summary><span>💸</span> J'ai envoyé de l'argent (virement, coupons PCS, Transcash, crypto…)</summary>
+    <ol>
+      <li><strong>Appelle ta banque tout de suite</strong> : un virement peut parfois être bloqué s'il est récent.</li>
+      <li>Pour des coupons : contacte le service client de l'émetteur avec les numéros des coupons.</li>
+      <li>Garde toutes les preuves : captures d'écran, messages, numéros, reçus.</li>
+      <li><strong>Porte plainte</strong>, en ligne sur la plateforme <strong>THESEE</strong> pour les escroqueries sur Internet, ou au commissariat / à la gendarmerie.</li>
+      <li>Méfie-toi des « aides au recouvrement » qui te recontactent ensuite : c'est souvent une deuxième arnaque.</li>
+    </ol>
+  </details>
+
+  <details class="situation">
+    <summary><span>📱</span> J'ai cliqué sur un lien mais je n'ai rien rempli</summary>
+    <ol>
+      <li>Ferme la page. Dans la plupart des cas, cliquer seul ne suffit pas à te pirater.</li>
+      <li>Ne télécharge et n'installe rien de ce que la page proposait.</li>
+      <li>Mets à jour ton téléphone et ton navigateur.</li>
+      <li>Signale le message au <strong>33700</strong> pour protéger les autres.</li>
+    </ol>
+  </details>
+</section>
+
+<section class="carte">
+  <h3>☎️ Les contacts utiles</h3>
+  <div class="grille-contacts">
+    <div class="contact"><span class="contact-numero">0 892 705 705</span><p>Opposition carte bancaire, toutes banques, 24h/24 (surtaxé : privilégie le numéro de ta banque)</p></div>
+    <div class="contact"><span class="contact-numero">33700</span><p>Signaler un SMS ou un appel indésirable (transfert gratuit)</p></div>
+    <div class="contact"><span class="contact-numero">0 805 805 817</span><p>Info Escroqueries, police et gendarmerie, du lundi au vendredi (gratuit, souvent saturé)</p></div>
+    <div class="contact"><span class="contact-numero">116 006</span><p>Aide aux victimes, écoute et accompagnement</p></div>
+    <div class="contact"><span class="contact-numero">THESEE</span><p>Plainte en ligne pour les escroqueries sur Internet (masecurite.interieur.gouv.fr)</p></div>
+    <div class="contact"><span class="contact-numero">Perceval</span><p>Signaler une fraude à la carte bancaire (service-public.fr)</p></div>
+    <div class="contact"><span class="contact-numero">PHAROS</span><p>Signaler un contenu illicite sur Internet (internet-signalement.gouv.fr)</p></div>
+    <div class="contact"><span class="contact-numero">Cybermalveillance</span><p>Diagnostic et aide aux victimes (cybermalveillance.gouv.fr)</p></div>
+  </div>
+  <p class="aide">Les numéros et sites ci-dessus sont des services officiels. Vérifie-les sur service-public.fr en cas de doute.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict, carte_lien, reflexes %}
+{% block titre %}Vérifier un lien{% endblock %}
+
+{% block contenu %}
+<section class="hero">
+  <p class="badge">🔗 Analyse de lien</p>
+  <h1>Où mène <span class="degrade">vraiment</span> ce lien ?</h1>
+  <p class="hero-texte">Les escrocs déguisent leurs adresses. On les découpe pour te montrer le vrai site, sans jamais l'ouvrir.</p>
+</section>
+
+<section class="carte formulaire">
+  <form method="post" class="ligne-formulaire">
+    <label for="lien" class="sr-only">Lien à vérifier</label>
+    <input type="text" id="lien" name="lien" value="{{ saisie }}" required autocomplete="off"
+           spellcheck="false" placeholder="https://ameli.fr.securite-compte.com/login">
+    <button type="submit" class="bouton-principal"><span class="bouton-texte">Vérifier</span><span class="chargement" aria-hidden="true"></span></button>
+  </form>
+  <p class="aide">💡 Sur téléphone : appui long sur le lien → « Copier l'adresse ». Ne l'ouvre pas.</p>
+</section>
+
+{% if resultat %}
+<section class="resultat apparition">
+  {% if resultat.valide %}
+    {{ verdict(resultat.score, resultat.niveau, "Le vrai site est : " ~ resultat.domaine_principal) }}
+    <div class="carte">
+      <h3>🧩 Le lien découpé</h3>
+      <div class="decoupe-visuelle">
+        {% if resultat.sous_domaines %}<span class="morceau morceau-gris" title="N'importe qui peut écrire ce qu'il veut ici">{{ resultat.sous_domaines }}.</span>{% endif %}<span class="morceau morceau-fort" title="Le vrai propriétaire du site">{{ resultat.domaine_principal }}</span>
+      </div>
+      <p class="aide">Seule la partie en couleur compte : c'est le vrai propriétaire du site. Tout ce qui est en gris, n'importe qui peut l'écrire.</p>
+    </div>
+    <div class="carte">
+      <h3>🔎 Détail de l'analyse</h3>
+      {{ carte_lien(resultat) }}
+    </div>
+  {% else %}
+    <div class="carte"><p>Ce texte ne ressemble pas à un lien. Exemple attendu : <code>site.com/page</code></p></div>
+  {% endif %}
+  {{ reflexes() }}
+</section>
+{% endif %}
+
+<section class="carte astuces">
+  <h3>📚 Les déguisements les plus courants</h3>
+  <div class="grille-astuces">
+    <div><code>ameli.fr.verif-compte.com</code><p>Le vrai site est <strong>verif-compte.com</strong>. « ameli.fr » n'est qu'un déguisement placé devant.</p></div>
+    <div><code>paypa1.com</code><p>Un <strong>1</strong> à la place du <strong>l</strong>. Pareil pour amaz0n (zéro) ou arneli (rn = m).</p></div>
+    <div><code>bit.ly/3xYz</code><p>Lien raccourci : impossible de savoir où il mène avant de cliquer.</p></div>
+    <div><code>colissimo-suivi.top</code><p>Le nom d'une marque + une extension exotique : signal d'alerte classique.</p></div>
+  </div>
+</section>
+{% endblock %}
